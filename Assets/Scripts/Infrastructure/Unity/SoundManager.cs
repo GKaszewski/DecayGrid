@@ -12,14 +12,14 @@ namespace Infrastructure.Unity
         
         [Header("Sound Effects")]
         [SerializeField] private AudioClip startClip;
-
         [SerializeField] private AudioClip scoreClip;
         [SerializeField] private AudioClip gameOverClip;
         [SerializeField] private AudioClip tileWarningClip;
         [SerializeField] private AudioClip tileBreakClip;
+        [SerializeField] private AudioClip npcSpawnClip;
         
-        [Self] [SerializeField] private AudioSource musicSource;
-        [Self] [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioSource musicSource;
+        [SerializeField] private AudioSource sfxSource;
 
         private void Awake()
         {
@@ -43,6 +43,8 @@ namespace Infrastructure.Unity
         public void PlayGameStart() => PlaySfx(startClip);
         public void PlayScore() => PlaySfx(scoreClip);
         public void PlayGameOver() => PlaySfx(gameOverClip);
+        
+        public void PlayNpcSpawn() => PlaySfx(npcSpawnClip);
 
         public void PlayTileBreak(Vector3 position)
         {
