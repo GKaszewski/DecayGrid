@@ -157,8 +157,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.PlayerController
   moveSpeed: 8
-  acceleration: 50
   maxVelocityChange: 10
+  snapForce: 15
+  useCameraRelativeMovement: 0
   tileLayer:
     serializedVersion: 2
     m_Bits: 8

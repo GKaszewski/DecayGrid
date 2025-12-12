@@ -127,5 +127,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5de94b384aac49a7baa41967735126b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.JumpPadAdapter
-  jumpForce: 18
+  jumpForce: 20
   jumpVfx: {fileID: 0}
