@@ -46,5 +46,9 @@ namespace Infrastructure.Unity
             _shakeTimer = duration;
             _shakeMagnitude = magnitude;
         }
+        
+        public void ShakeLight() => Shake(.1f, .1f);
+        public void ShakeMedium() => Shake(.15f, .3f);
+        public void ShakeHeavy() => Shake(.1f, .5f);
     }
 }
