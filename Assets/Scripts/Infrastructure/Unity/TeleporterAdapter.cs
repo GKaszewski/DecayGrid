@@ -5,6 +5,8 @@ namespace Infrastructure.Unity
 {
     public class TeleporterAdapter : MonoBehaviour
     {
+        public event Action OnTeleport;
+        
         private Transform _targetDestination;
         private TeleporterAdapter _targetAdapter;
         private float _cooldownTimer;
@@ -45,6 +47,7 @@ namespace Infrastructure.Unity
                 }
                 
                 Lock(1.0f);
+                OnTeleport?.Invoke();
             }
         }
         

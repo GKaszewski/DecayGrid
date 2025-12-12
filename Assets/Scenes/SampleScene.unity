@@ -607,6 +607,7 @@ GameObject:
   - component: {fileID: 453022421}
   - component: {fileID: 453022420}
   - component: {fileID: 453022422}
+  - component: {fileID: 453022423}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -631,6 +632,7 @@ MonoBehaviour:
   playerPrefab: {fileID: 2609731564308181199, guid: 6092ad6a2e82606a8a571057922b379c, type: 3}
   deathPlanePrefab: {fileID: 6985639713120889316, guid: b25f4148dc4e46617b9f0cb6403de754, type: 3}
   soundManager: {fileID: 1341134052}
+  rumbleManager: {fileID: 453022423}
   cameraController: {fileID: 1265730430}
   npcPrefab: {fileID: 6083523108754401876, guid: 4b3d84858334857368bde30df360ae3e, type: 3}
   hunterNpcPrefab: {fileID: 4496988857626767934, guid: ab4e193839fef9a2189f27360914c044, type: 3}
@@ -679,6 +681,18 @@ MonoBehaviour:
   floorHeightDistance: 15
   decayTime: 0.5
   fallingTime: 2
+--- !u!114 &453022423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453022419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6eb2e3678564ac1b40c68e722a6469f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.RumbleManager
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
