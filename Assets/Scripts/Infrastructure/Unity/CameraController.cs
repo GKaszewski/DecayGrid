@@ -9,6 +9,10 @@ namespace Infrastructure.Unity
         [SerializeField] private Vector3 offset = new(-20, 20, -20);
         [SerializeField] private float smoothSpeed = 5f;
 
+        private Vector3 _originalPos; // This field is declared but not used in the provided LateUpdate logic.
+        private float _shakeTimer;
+        private float _shakeMagnitude;
+
         private void LateUpdate()
         {
             if (!target) return;
@@ -17,14 +21,30 @@ namespace Infrastructure.Unity
             // so the camera doesn't jitter too much, only tracking Y (falling).
             // For a dynamic feel, let's track everything loosely.
 
-            var desiredPos = target.position + offset;
-            
-            transform.position = Vector3.Lerp(transform.position, desiredPos, Time.deltaTime * smoothSpeed);
+            var targetPos = target.position + offset;
+            var smoothPos = Vector3.Lerp(transform.position, targetPos, smoothSpeed * Time.deltaTime);
+
+            if (_shakeTimer > 0)
+            {
+                _shakeTimer -= Time.deltaTime;
+                var shakeOffset = Random.insideUnitSphere * _shakeMagnitude;
+                transform.position = smoothPos + shakeOffset;
+            }
+            else
+            {
+                transform.position = smoothPos;
+            }
         }
-        
+
         public void SetTarget(Transform newTarget)
         {
             target = newTarget;
+        }
+
+        public void Shake(float duration, float magnitude)
+        {
+            _shakeTimer = duration;
+            _shakeMagnitude = magnitude;
         }
     }
 }

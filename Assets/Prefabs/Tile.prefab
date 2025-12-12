@@ -155,6 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.TileViewAdapter
   stableColor: {r: 0.08627451, g: 0.12941177, b: 0.24313726, a: 1}
   warningColor: {r: 1, g: 0.18039216, b: 0.3882353, a: 1}
+  fragileColor: {r: 0.08627451, g: 0.12941177, b: 0.24313726, a: 0.5}
   colorSpeed: 2
   rb: {fileID: 6985771395868845393}
   meshRenderer: {fileID: 1516947233778832648}

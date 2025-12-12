@@ -4,5 +4,7 @@ namespace Core.Domain
     {
         LightFooted,
         SpeedBoost,
+        Hover,
+        TimeSlow
     }
 }
