@@ -66,5 +66,19 @@ namespace Infrastructure.Unity
             
             sfxSource.PlayOneShot(clip);
         }
+        
+        public void SetPaused(bool isPaused)
+        {
+            if (isPaused)
+            {
+                musicSource.Pause();
+            }
+            else
+            {
+                musicSource.UnPause();
+            }
+            
+            AudioListener.pause = isPaused;
+        }
     }
 }
