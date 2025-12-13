@@ -128,7 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5de94b384aac49a7baa41967735126b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.JumpPadAdapter
-  jumpForce: 26
+  jumpForce: 30
   jumpVfx: {fileID: 6513758771719240250}
 --- !u!1001 &7177263622647527747
 PrefabInstance:

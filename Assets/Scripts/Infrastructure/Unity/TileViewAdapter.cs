@@ -169,7 +169,7 @@ namespace Infrastructure.Unity
         {
             var t = 0f;
             var startScale = transform.localScale;
-            while (t < 1f)
+            while (t < 0.4f)
             {
                 t += Time.deltaTime;
                 transform.localScale = Vector3.Lerp(startScale, Vector3.zero, t);

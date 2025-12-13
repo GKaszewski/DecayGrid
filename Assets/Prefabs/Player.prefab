@@ -158,7 +158,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.PlayerController
   moveSpeed: 8
   maxVelocityChange: 10
-  snapForce: 15
+  snapForce: 3
+  jumpForce: 12
+  coyoteTime: 0.1
+  gravityMultiplier: 2.5
   useCameraRelativeMovement: 0
   tileLayer:
     serializedVersion: 2
