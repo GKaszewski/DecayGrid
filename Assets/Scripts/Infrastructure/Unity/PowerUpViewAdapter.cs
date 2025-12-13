@@ -56,6 +56,12 @@ namespace Infrastructure.Unity
                 if (pickupVfx)
                 {
                     var vfx = Instantiate(pickupVfx, transform.position, Quaternion.identity);
+                    var main = vfx.main;
+                    
+                    meshRenderer.GetPropertyBlock(_propBlock);
+                    var currentColor = _propBlock.GetColor(ColorProperty);
+                    main.startColor = currentColor;
+                    
                     Destroy(vfx.gameObject, 2f);
                 }
 

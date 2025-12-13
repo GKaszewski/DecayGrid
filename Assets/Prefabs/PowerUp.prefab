@@ -127,5 +127,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.PowerUpViewAdapter
   type: 0
   duration: 5
-  pickupVfx: {fileID: 0}
+  pickupVfx: {fileID: 5707175131855090403, guid: 6469b30e8a9c5bbc387a63d67b10453a, type: 3}
   meshRenderer: {fileID: 7819803615826365176}

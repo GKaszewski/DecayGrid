@@ -125,3 +125,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ee231a557264fecb3ee52e4f174dcb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Infrastructure.Unity.OrbViewAdapter
+  pickupVfx: {fileID: 5707175131855090403, guid: 6469b30e8a9c5bbc387a63d67b10453a, type: 3}
+  meshRenderer: {fileID: 6029822690346427616}
