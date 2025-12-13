@@ -43,7 +43,7 @@ namespace Infrastructure.Unity
         {
             var dilation = _timeDilationProvider?.Invoke() ?? 1f;
             
-            if (IsGrounded()) rb.MovePosition(rb.position + _currentDir * (moveSpeed * dilation * Time.fixedDeltaTime));
+            rb.MovePosition(rb.position + _currentDir * (moveSpeed * dilation * Time.fixedDeltaTime));
             
             if (Physics.Raycast(transform.position, Vector3.down, out var hit, 2.0f, tileLayer))
             {

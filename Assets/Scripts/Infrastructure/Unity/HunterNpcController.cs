@@ -29,14 +29,11 @@ namespace Infrastructure.Unity
             
             var dilation = _timeDilationProvider?.Invoke() ?? 1f;
             
-            if (IsGrounded())
-            {
-                var direction = (_target.transform.position - transform.position).normalized;
-                direction.y = 0; 
-                direction.Normalize();
+            var direction = (_target.transform.position - transform.position).normalized;
+            direction.y = 0; 
+            direction.Normalize();
                 
-                rb.MovePosition(rb.position + direction * (moveSpeed * dilation * Time.fixedDeltaTime));
-            }
+            rb.MovePosition(rb.position + direction * (moveSpeed * dilation * Time.fixedDeltaTime));
             
             if (Physics.Raycast(transform.position, Vector3.down, out var hit, 2f, tileLayer))
             {
