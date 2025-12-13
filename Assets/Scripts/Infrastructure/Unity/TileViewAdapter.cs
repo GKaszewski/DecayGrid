@@ -15,9 +15,9 @@ namespace Infrastructure.Unity
         public string TileId { get; private set; }
 
         [Header("Visuals Settings")]
-        [SerializeField] private Color stableColor = new Color(0.2f, 0.2f, 0.2f); // Dark Grey
-        [SerializeField] private Color warningColor = new Color(1f, 0.2f, 0.2f); // Neon Red
-        [SerializeField] private Color fragileColor = new Color(0.6f, 0.8f, 1f, 0.5f); // Cyan/Glass
+        [SerializeField] private Color stableColor = new Color(0.33725490196078434f, 0.5058823529411764f, 0.9529411764705882f); // Dark Grey
+        [SerializeField] private Color warningColor = new Color(1f, 0.1803921568627451f, 0.38823529411764707f); // Neon Red
+        [SerializeField] private Color fragileColor = new Color(0.08627450980392157f, 0.12941176470588237f, 0.24313725490196078f, 0.5f); // Cyan/Glass
         [SerializeField] private float colorSpeed = 2f;
 
         [Self][SerializeField] private Rigidbody rb;
