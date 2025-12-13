@@ -18,9 +18,11 @@ namespace Infrastructure.Unity
         private Vector3 _currentDir;
         private float _timer;
         private Func<float> _timeDilationProvider;
+        private Action _onPlayerHit;
         
-        public void Initialize(Func<float> timeDilationProvider)
+        public void Initialize(Func<float> timeDilationProvider, Action onPlayerHit)
         {
+            _onPlayerHit = onPlayerHit;
             _timeDilationProvider = timeDilationProvider;
         }
 
@@ -68,6 +70,15 @@ namespace Infrastructure.Unity
                 case 1: _currentDir = Vector3.back; break;
                 case 2: _currentDir = Vector3.left; break;
                 case 3: _currentDir = Vector3.right; break;
+            }
+        }
+
+        private void OnCollisionEnter(Collision other)
+        {
+            if (other.gameObject.TryGetComponent<PlayerController>(out var player))
+            {
+                _onPlayerHit?.Invoke();
+                Destroy(gameObject);
             }
         }
     }

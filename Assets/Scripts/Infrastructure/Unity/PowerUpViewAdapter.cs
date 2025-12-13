@@ -35,9 +35,6 @@ namespace Infrastructure.Unity
                 case PowerUpType.SpeedBoost:
                     SetColor(EffectColors.SpeedBoostColor);
                     break;
-                case PowerUpType.Hover:
-                    SetColor(EffectColors.HoverColor);
-                    break;
                 case PowerUpType.TimeSlow:
                     SetColor(EffectColors.TimeSlowColor);
                     break;
@@ -78,9 +75,6 @@ namespace Infrastructure.Unity
                     break;
                 case PowerUpType.SpeedBoost:
                     player.Status.AddEffect(new SpeedBoostEffect(duration, 1.5f));
-                    break;
-                case PowerUpType.Hover:
-                    player.Status.AddEffect(new HoverEffect(duration));
                     break;
                 case PowerUpType.TimeSlow:
                     // Handled globally

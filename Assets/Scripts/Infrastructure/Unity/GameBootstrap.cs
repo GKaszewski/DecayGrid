@@ -281,7 +281,8 @@ namespace Infrastructure.Unity
             }
             else if (npcPrefab)
             {
-                Instantiate(npcPrefab, spawnPos, Quaternion.identity);
+                var npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity);
+                npc.Initialize(() => _gameSession.TimeDilation, () => _gameSession.EndGame());
             }
 
             soundManager.PlayNpcSpawn();
