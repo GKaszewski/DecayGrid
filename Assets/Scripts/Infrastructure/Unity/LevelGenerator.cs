@@ -31,7 +31,7 @@ namespace Infrastructure.Unity
         public int GridSizeY => gridSizeY;
 
         private TilePool _tilePool;
-
+        
         public IEnumerator GenerateAsync(SoundManager soundManager, List<Tile> allTiles, Dictionary<string, TileViewAdapter> tileViews, CameraController camera, RumbleManager rumble, Action onComplete)
         {
             _tilePool = new TilePool(tilePrefab, transform);
