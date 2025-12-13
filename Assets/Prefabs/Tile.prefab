@@ -159,3 +159,4 @@ MonoBehaviour:
   colorSpeed: 2
   rb: {fileID: 6985771395868845393}
   meshRenderer: {fileID: 1516947233778832648}
+  col: {fileID: 1153272824874123290}

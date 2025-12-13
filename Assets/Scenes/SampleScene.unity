@@ -638,6 +638,7 @@ MonoBehaviour:
   cameraController: {fileID: 1265730430}
   npcPrefab: {fileID: 6083523108754401876, guid: 4b3d84858334857368bde30df360ae3e, type: 3}
   hunterNpcPrefab: {fileID: 4496988857626767934, guid: ab4e193839fef9a2189f27360914c044, type: 3}
+  floorVisibilityManager: {fileID: 0}
   floorsCount: 3
   floorHeightDistance: 15
   scoreText: {fileID: 412275999}
@@ -677,8 +678,8 @@ MonoBehaviour:
   tileBreakVfxPrefab: {fileID: 3395603910160708684, guid: 7c5c893ba21562b2aad6bffb1887f4b1, type: 3}
   jumpPadPrefab: {fileID: 3258547662887829175, guid: e1d1bd44370c9986ebd4bb7730430a12, type: 3}
   teleporterPrefab: {fileID: 4601941687390792571, guid: 53f1de555c523511e9aaa1dee06fdf79, type: 3}
-  gridSizeX: 60
-  gridSizeY: 60
+  gridSizeX: 30
+  gridSizeY: 30
   floorsCount: 3
   floorHeightDistance: 15
   decayTime: 0.75
