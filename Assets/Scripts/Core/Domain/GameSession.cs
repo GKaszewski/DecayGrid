@@ -7,7 +7,7 @@ namespace Core.Domain
     public class GameSession
     {
         private const string HighScoreKey = "HighScore";
-        private const float NpcSpawnTime = 4f;
+        private const float NpcSpawnTime = 30f;
         private const float PowerUpSpawnInterval = 25f;
 
         public int Score { get; private set; }
