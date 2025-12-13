@@ -71,24 +71,29 @@ namespace Infrastructure.Unity
             
             if (levelGenerator)
             {
-                levelGenerator.Generate(soundManager, _allTiles, _tileViews, cameraController, rumbleManager);
+                StartCoroutine(levelGenerator.GenerateAsync(soundManager, _allTiles, _tileViews, cameraController,
+                    rumbleManager,
+                    () =>
+                    {
+                        if (!floorVisibilityManager)
+                        {
+                            floorVisibilityManager = gameObject.AddComponent<FloorVisibilityManager>();
+                        }
+                        floorVisibilityManager.Initialize(_gameSession, _allTiles, _tileViews, floorsCount);
 
-                if (!floorVisibilityManager)
-                {
-                    floorVisibilityManager = gameObject.AddComponent<FloorVisibilityManager>();
-                }
-                
-                floorVisibilityManager.Initialize(_gameSession, _allTiles, _tileViews, floorsCount);
+                        SpawnDeathPlane();
+                        SpawnPlayer();
+
+                        if (gameOverUi) gameOverUi.SetActive(false);
+                        if (startScreenUi) startScreenUi.SetActive(true); // Show start screen NOW
+
+                        WireEvents();
+                        UpdateScoreUi(_gameSession.Score);
+                    }));
             }
-
-            SpawnDeathPlane();
-            SpawnPlayer();
 
             if (gameOverUi) gameOverUi.SetActive(false);
             if (startScreenUi) startScreenUi.SetActive(true);
-
-            WireEvents();
-            UpdateScoreUi(_gameSession.Score);
         }
 
         private void Update()
