@@ -30,6 +30,8 @@ namespace Infrastructure.Unity
         
         private Action<TileViewAdapter> _onReturnToPool;
         private float _targetAlpha = 1f;
+        
+        public MeshRenderer MeshRenderer => meshRenderer;
 
         private void Awake()
         {
