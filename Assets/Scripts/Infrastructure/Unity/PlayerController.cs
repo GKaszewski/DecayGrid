@@ -223,18 +223,20 @@ namespace Infrastructure.Unity
         private void ApplySnapping(Vector3 axis)
         {
             if (!_isGrounded) return;
-
+            
             var targetPos = Vector3.Dot(_currentTileCentroid, axis);
             var currentPos = Vector3.Dot(transform.position, axis);
+            var error = targetPos - currentPos;
+            
+            if (Mathf.Abs(error) < 0.05f) return;
 
-            var diff = targetPos - currentPos;
-
-   
             var currentVelOnAxis = Vector3.Dot(rb.linearVelocity, axis);
-            var targetVel = diff * snapForce; 
-    
-            var correction = axis * (targetVel - currentVelOnAxis);
-    
+            var desiredVel = error * snapForce;
+            
+            var maxCatchupSpeed = Mathf.Abs(error) / Time.fixedDeltaTime;
+            desiredVel = Mathf.Clamp(desiredVel, -maxCatchupSpeed, maxCatchupSpeed);
+
+            var correction = axis * (desiredVel - currentVelOnAxis);
             rb.AddForce(correction, ForceMode.VelocityChange);
         }
 
